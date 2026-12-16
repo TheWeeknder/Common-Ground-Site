@@ -18,7 +18,7 @@ import Link from "next/link";
  */
 export default function StatementBanner() {
   return (
-    <section className="w-full bg-black text-white overflow-hidden selection:bg-white selection:text-black">
+    <section id="about" className="w-full bg-black text-white overflow-hidden selection:bg-white selection:text-black">
       <div className="flex flex-col md:flex-row min-h-[400px] lg:min-h-[600px]">
         
 

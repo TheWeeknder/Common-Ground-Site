@@ -19,7 +19,7 @@ import { BOOKING_URL, INSTAGRAM_URL } from "@/lib/site";
 export default function Footer() {
   const navLinks = [
     { name: "HOME", href: "/" },
-    { name: "ABOUT", href: "/about" },
+    { name: "ABOUT", href: "/#about" },
     { name: "SERVICES", href: "/services" },
     { name: "POLICIES", href: "#" },
     { name: "PORTFOLIO", href: "/gallery" },

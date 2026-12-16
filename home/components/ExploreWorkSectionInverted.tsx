@@ -66,7 +66,7 @@ export default function ExploreWorkSectionInverted() {
               whileTap={{ scale: 0.98 }}
             >
               <Link 
-              href="/about"
+              href="/#about"
               className="w-full md:w-auto border border-white px-12 py-4 text-[15px] tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-500 ease-in-out font-semibold">
                 about us
               </Link>
