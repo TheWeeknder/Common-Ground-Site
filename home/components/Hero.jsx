@@ -38,7 +38,7 @@ export function Hero() {
                 at 40rem so it doesn't get oversized on large screens. */}
             <Image
               src="/final_commonground_logo_textonly.png"
-              alt="Common Ground"
+              alt="Common Ground Barbershop"
               width={1479}
               height={141}
               priority

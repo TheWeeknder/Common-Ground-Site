@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // /about was replaced by the About section on the home page.
+  async redirects() {
+    return [{ source: "/about", destination: "/#about", permanent: true }];
+  },
 };
 
 export default nextConfig;

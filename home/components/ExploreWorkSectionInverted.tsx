@@ -32,7 +32,7 @@ export default function ExploreWorkSectionInverted() {
         >
           <Image
             src="/assets/chaps-co-BX8OTlmHOaI-unsplash.jpg"
-            alt="Explore Our Work"
+            alt="Barbers cutting hair in a barbershop"
             fill
             sizes="50vw"
             className="object-cover brightness-75 hover:scale-105 transition-transform duration-1000 ease-out"

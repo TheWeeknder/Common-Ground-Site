@@ -2,6 +2,8 @@ import './globals.css';
 import type { Metadata, Viewport } from "next";
 import { Oswald, Geist, Geist_Mono, Castoro_Titling } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,9 +38,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Common Ground Barbershop",
-  description:
-    "Experience the art of traditional barbering with contemporary precision.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Barber in Edmonton, AB`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: SITE_NAME,
+    url: "/",
+    title: `${SITE_NAME} | Barber in Edmonton, AB`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
@@ -57,6 +74,7 @@ export default function RootLayout({
           antialiased
         `}
       >
+        <LocalBusinessSchema />
         {children}
         <SpeedInsights />
       </body>

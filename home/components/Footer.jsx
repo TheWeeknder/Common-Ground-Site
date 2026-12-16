@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Instagram } from "lucide-react";
-import { BOOKING_URL, INSTAGRAM_URL } from "@/lib/site";
+import { BOOKING_URL, BUSINESS, INSTAGRAM_URL } from "@/lib/site";
 
 /**
  * Footer Component
@@ -56,10 +56,27 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-[21px] tracking-[0.1em] uppercase mb-6 font-semibold">Contact</h3>
+            {/* Phone and email come from BUSINESS in lib/site.ts; empty ones are hidden. */}
             <div className="space-y-2 text-md font-light">
-              <p>(123) 456-7891</p>
-              {/* TODO: replace with the shop's real email (old link pointed at a template address) */}
-              <p>commongroundbarbershop.com</p>
+              {BUSINESS.phone && (
+                <p>
+                  <a href={`tel:${BUSINESS.phone.replace(/[^\d+]/g, "")}`} className="hover:opacity-60 transition-opacity">
+                    {BUSINESS.phone}
+                  </a>
+                </p>
+              )}
+              {BUSINESS.email && (
+                <p>
+                  <a href={`mailto:${BUSINESS.email}`} className="hover:opacity-60 transition-opacity">
+                    {BUSINESS.email}
+                  </a>
+                </p>
+              )}
+              <p>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">
+                  Book online
+                </a>
+              </p>
             </div>
           </div>
 
@@ -67,9 +84,11 @@ export default function Footer() {
           <div>
             <h3 className="text-[21px] tracking-[0.1em] uppercase mb-6 font-semibold">Location</h3>
             <address className="not-italic space-y-2 text-md font-light">
-              <p>6767 Something Some Rd</p>
-              <p>Suite 123</p>
-              <p>Edmonton, AB 12345</p>
+              {BUSINESS.streetAddress && <p>{BUSINESS.streetAddress}</p>}
+              <p>
+                {BUSINESS.city}, {BUSINESS.region}
+                {BUSINESS.postalCode && ` ${BUSINESS.postalCode}`}
+              </p>
             </address>
           </div>
 
@@ -77,9 +96,9 @@ export default function Footer() {
           <div>
             <h3 className="text-[21px] tracking-[0.1em] uppercase mb-6 font-semibold">Shop Hours</h3>
             <div className="space-y-2 text-md font-light">
-              <p>Monday to Friday: 9-530</p>
-              <p>Saturdays: 10-530</p>
-              <p>Closed Sundays</p>
+              {BUSINESS.hours.map((h) => (
+                <p key={h.label}>{h.label}</p>
+              ))}
             </div>
           </div>
         </motion.div>

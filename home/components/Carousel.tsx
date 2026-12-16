@@ -66,7 +66,7 @@ const Carousel = ({ className }: CarouselProps) => {
               >
                 <img
                   src={image}
-                  alt={`Gallery image ${(imageIndex % row.length) + 1}`}
+                  alt="Barbershop haircut photo"
                   className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                   loading="lazy"
                 />

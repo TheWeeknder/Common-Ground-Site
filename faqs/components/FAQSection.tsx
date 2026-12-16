@@ -34,7 +34,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: "Where are you located?",
-    answer: "[Placeholder address] — Please update this with your actual shop location.",
+    answer: "We're located in Edmonton, AB. See the map on our home page or the footer below for directions.",
   },
   {
     question: "What payment methods do you accept?",
